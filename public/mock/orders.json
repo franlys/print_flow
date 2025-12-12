@@ -1,0 +1,16 @@
+[
+    {
+        "id": "ORD-001",
+        "client": "Juan Pérez",
+        "status": "completed",
+        "amount": 450,
+        "date": "2025-01-05"
+    },
+    {
+        "id": "ORD-002",
+        "client": "María López",
+        "status": "in_progress",
+        "amount": 720,
+        "date": "2025-01-06"
+    }
+]

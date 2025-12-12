@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes de Perfil - PrintFlow Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A1A2F;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 230, 255, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .input-box {
+            background: #081424;
+            border: 1px solid #1E3A5F;
+            transition: all 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: #00E6FF;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 230, 255, 0.1);
+        }
+    </style>
+    <script type="module" src="frontend/auth/protect.js"></script>
+</head>
+
+<body class="font-sans min-h-screen text-white overflow-x-hidden flex">
+
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 glass-panel border-r border-white/5 flex flex-col p-6 hidden md:flex h-screen sticky top-0">
+        <div class="mb-10 flex items-center gap-3 cursor-pointer" onclick="window.location.href='dashboard.html'">
+            <div class="w-8 h-8 bg-neonCyan rounded flex items-center justify-center text-deepVoid font-bold">P</div>
+            <h1 class="font-display font-bold text-xl tracking-wide">PrintFlow</h1>
+        </div>
+
+        <nav class="space-y-2 flex-1">
+            <a href="dashboard.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-squares-four text-xl"></i> Dashboard
+            </a>
+            <a href="upload.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-upload-simple text-xl"></i> Subir Archivo
+            </a>
+            <a href="queue.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-list-dashes text-xl"></i> Mi Cola
+            </a>
+            <a href="history.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-clock-counter-clockwise text-xl"></i> Historial
+            </a>
+            <a href="creditos.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-wallet text-xl"></i> Créditos
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/5 space-y-2">
+            <a href="perfil.html"
+                class="w-full flex items-center gap-3 px-4 py-3 bg-white/5 text-white rounded-xl transition border border-white/10">
+                <i class="ph-user text-xl"></i> Mi Perfil
+            </a>
+            <a href="#" data-logout
+                class="flex items-center gap-2 text-stardust hover:text-danger transition text-sm px-4">
+                <i class="ph-sign-out text-lg"></i> Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-screen relative bg-deepVoid">
+        <header
+            class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-deepVoid/90 backdrop-blur sticky top-0 z-50">
+            <h1 class="font-display font-bold text-xl">PrintFlow</h1>
+            <button class="text-neonCyan"><i class="ph-list text-2xl"></i></button>
+        </header>
+
+        <div class="p-6 md:p-10">
+            <div class="mb-8">
+                <a href="perfil.html" class="text-stardust hover:text-white mb-4 flex items-center gap-2 inline-block">
+                    <i class="ph-arrow-left"></i> Volver al Perfil
+                </a>
+                <h2 class="font-display text-2xl font-bold">Editar Perfil</h2>
+                <p class="text-stardust">Actualiza tus datos y preferencias.</p>
+            </div>
+
+            <form class="space-y-6 max-w-2xl">
+                <!-- Foto de Perfil -->
+                <div class="glass-panel p-6 rounded-2xl flex items-center gap-6">
+                    <div class="w-20 h-20 rounded-full bg-white/5 overflow-hidden">
+                        <img src="https://ui-avatars.com/api/?name=Alex+M&background=0A1A2F&color=fff&size=80"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-1">Tu Foto</h4>
+                        <div class="flex gap-3">
+                            <button type="button"
+                                class="px-4 py-2 bg-neonCyan/10 text-neonCyan rounded-lg text-sm border border-neonCyan/20 hover:bg-neonCyan/20 transition">Subir
+                                Nueva</button>
+                            <button type="button"
+                                class="px-4 py-2 bg-white/5 text-stardust rounded-lg text-sm border border-white/10 hover:bg-white/10 transition">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Personal -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-lg mb-2">Información Personal</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-stardust mb-1">Nombre Completo</label>
+                            <input type="text" value="Alex Martinez"
+                                class="w-full bg-deepVoid border border-white/10 rounded-lg p-3 text-white focus:border-neonCyan outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stardust mb-1">Matrícula</label>
+                            <input type="text" value="2021-0453"
+                                class="w-full bg-deepVoid border border-white/10 rounded-lg p-3 text-white focus:border-neonCyan outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stardust mb-1">Correo Institucional</label>
+                            <input type="email" value="alex.m@unphu.edu.do"
+                                class="w-full bg-deepVoid border border-white/10 rounded-lg p-3 text-white focus:border-neonCyan outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stardust mb-1">Teléfono</label>
+                            <input type="tel" value="809-555-0123"
+                                class="w-full bg-deepVoid border border-white/10 rounded-lg p-3 text-white focus:border-neonCyan outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificaciones -->
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-4">Preferencias</h3>
+                    <div class="flex items-center justify-between py-2">
+                        <div>
+                            <p class="font-bold text-sm">Notificaciones por Correo</p>
+                            <p class="text-xs text-stardust">Recibe actualizaciones de tus pedidos.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-neonCyan">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" class="px-6 py-3 rounded-xl hover:bg-white/5 transition text-stardust"
+                        onclick="window.history.back()">Cancelar</button>
+                    <button type="submit"
+                        class="px-8 py-3 bg-neonCyan text-deepVoid font-bold rounded-xl neon-glow">Guardar
+                        Cambios</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+    <script type="module" src="frontend/auth/logout.js"></script>
+</body>
+
+</html>

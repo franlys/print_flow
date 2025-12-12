@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Usuarios - PrintFlow Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A1A2F;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 230, 255, 0.45);
+            transform: translateY(-2px);
+        }
+    </style>
+    <script type="module" src="frontend/auth/admin-protect.js"></script>
+</head>
+
+<body class="font-sans min-h-screen text-white overflow-x-hidden flex">
+
+    <!-- Sidebar Admin -->
+    <aside class="w-64 glass-panel border-r border-white/5 flex flex-col p-6 hidden md:flex h-screen sticky top-0">
+        <div class="mb-10 flex items-center gap-3 cursor-pointer" onclick="window.location.href='admin-dashboard.html'">
+            <div class="w-8 h-8 bg-purple-500 rounded flex items-center justify-center text-white font-bold">A</div>
+            <h1 class="font-display font-bold text-xl tracking-wide">PrintFlow <span
+                    class="text-xs text-purple-400 block font-normal">Admin</span></h1>
+        </div>
+
+        <nav class="space-y-2 flex-1">
+            <a href="admin-dashboard.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-squares-four text-xl"></i> Dashboard
+            </a>
+            <a href="admin-pedidos.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-list-checks text-xl"></i> Pedidos
+            </a>
+            <a href="admin-usuarios.html"
+                class="w-full flex items-center gap-3 px-4 py-3 bg-purple-500/10 text-purple-400 rounded-xl border border-purple-500/20 transition">
+                <i class="ph-users text-xl"></i> Usuarios
+            </a>
+            <a href="admin-maquinas.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-printer text-xl"></i> Máquinas
+            </a>
+            <a href="admin-reportes.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-chart-line-up text-xl"></i> Reportes
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/5 space-y-2">
+            <a href="#" data-logout
+                class="flex items-center gap-2 text-stardust hover:text-danger transition text-sm px-4">
+                <i class="ph-sign-out text-lg"></i> Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-screen relative bg-deepVoid">
+        <header
+            class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-deepVoid/90 backdrop-blur sticky top-0 z-50">
+            <h1 class="font-display font-bold text-xl">PrintFlow <span class="text-neonCyan text-xs">ADMIN</span></h1>
+            <button class="text-neonCyan"><i class="ph-list text-2xl"></i></button>
+        </header>
+
+        <div class="p-6 md:p-10">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="font-display text-2xl font-bold">Gestión de Usuarios 👥</h2>
+                    <p class="text-stardust">Administra cuentas y permisos.</p>
+                </div>
+                <button
+                    class="bg-neonCyan text-deepVoid px-6 py-3 rounded-xl font-bold hover:bg-white transition neon-glow flex items-center gap-2">
+                    <i class="ph-user-plus text-lg"></i> Crear Usuario
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-2xl overflow-hidden mb-6">
+                <div class="p-4 border-b border-white/5 flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <div class="relative w-full md:w-64">
+                        <i class="ph-magnifying-glass absolute left-3 top-3 text-stardust"></i>
+                        <input type="text" placeholder="Buscar usuario..."
+                            class="w-full bg-deepVoid border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm text-white focus:border-neonCyan outline-none transition">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-white/5 text-stardust">
+                            <tr>
+                                <th class="p-4 font-normal">Usuario</th>
+                                <th class="p-4 font-normal">Rol</th>
+                                <th class="p-4 font-normal">Estado</th>
+                                <th class="p-4 font-normal">Créditos</th>
+                                <th class="p-4 font-normal">Ultimo Acceso</th>
+                                <th class="p-4 font-normal text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition group">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan to-blue-600 p-[1px]">
+                                            <img src="https://ui-avatars.com/api/?name=Juan+P&background=0A1A2F&color=fff"
+                                                class="w-full h-full rounded-full border border-deepVoid">
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">Juan Pérez</p>
+                                            <p class="text-xs text-stardust">juan@unphu.edu.do</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-white/10 text-xs border border-white/10">Estudiante</span>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-green-500/10 text-green-400 text-xs border border-green-500/20">Activo</span>
+                                </td>
+                                <td class="p-4 font-bold">RD$ 450.00</td>
+                                <td class="p-4 text-stardust">Hace 2 horas</td>
+                                <td class="p-4 text-right">
+                                    <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition">
+                                        <button
+                                            class="p-2 rounded-lg bg-white/5 text-stardust hover:bg-white/10 hover:text-white transition"><i
+                                                class="ph-pencil-simple"></i></button>
+                                        <button
+                                            class="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition"><i
+                                                class="ph-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition group">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-400 to-pink-600 p-[1px]">
+                                            <img src="https://ui-avatars.com/api/?name=Admin+Sys&background=0A1A2F&color=fff"
+                                                class="w-full h-full rounded-full border border-deepVoid">
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">Admin System</p>
+                                            <p class="text-xs text-stardust">admin@printflow.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">Admin</span>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-green-500/10 text-green-400 text-xs border border-green-500/20">Activo</span>
+                                </td>
+                                <td class="p-4 font-bold">∞</td>
+                                <td class="p-4 text-stardust">Ahora</td>
+                                <td class="p-4 text-right">
+                                    <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition">
+                                        <button
+                                            class="p-2 rounded-lg bg-white/5 text-stardust hover:bg-white/10 hover:text-white transition"><i
+                                                class="ph-pencil-simple"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition group">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-stardust">
+                                            <i class="ph-user"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">Ana Lopez</p>
+                                            <p class="text-xs text-stardust">ana@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-white/10 text-xs border border-white/10">Estudiante</span>
+                                </td>
+                                <td class="p-4"><span
+                                        class="px-2 py-1 rounded bg-red-500/10 text-red-400 text-xs border border-red-500/20">Suspendido</span>
+                                </td>
+                                <td class="p-4 font-bold">RD$ 0.00</td>
+                                <td class="p-4 text-stardust">Hace 5 días</td>
+                                <td class="p-4 text-right">
+                                    <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition">
+                                        <button
+                                            class="p-2 rounded-lg bg-white/5 text-stardust hover:bg-white/10 hover:text-white transition"><i
+                                                class="ph-pencil-simple"></i></button>
+                                        <button
+                                            class="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition"><i
+                                                class="ph-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-white/5 flex justify-between items-center text-sm text-stardust">
+                    <span>Mostrando 3 de 1,204 usuarios</span>
+                    <div class="flex gap-2">
+                        <button class="px-3 py-1 rounded hover:bg-white/5 disabled:opacity-50"
+                            disabled>Anterior</button>
+                        <button class="px-3 py-1 rounded hover:bg-white/5 text-white">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="frontend/auth/logout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - PrintFlow Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A1A2F;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 230, 255, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .input-box {
+            background: #081424;
+            border: 1px solid #1E3A5F;
+            transition: all 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: #00E6FF;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 230, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body
+    class="font-sans min-h-screen text-white overflow-x-hidden flex items-center justify-center relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-full">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-neonCyan/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[100px]">
+        </div>
+    </div>
+
+    <div class="glass-panel p-8 md:p-12 rounded-3xl w-full max-w-md relative z-10 border border-white/10 mx-4">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 mb-2">
+                <div
+                    class="w-8 h-8 bg-neonCyan rounded flex items-center justify-center text-deepVoid font-bold text-lg">
+                    P</div>
+                <span class="font-display font-bold text-2xl tracking-wide">PrintFlow</span>
+            </div>
+            <h2 class="text-stardust text-sm">Crea tu cuenta nueva</h2>
+        </div>
+
+        <form id="register-form">
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-xs text-stardust mb-1 ml-1">Nombre Completo</label>
+                    <input id="name" type="text" placeholder="Juan Pérez"
+                        class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                </div>
+                <div>
+                    <label class="block text-xs text-stardust mb-1 ml-1">Correo Electrónico</label>
+                    <input id="email" type="email" placeholder="estudiante@universidad.edu"
+                        class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                </div>
+                <div>
+                    <label class="block text-xs text-stardust mb-1 ml-1">Contraseña</label>
+                    <input id="password" type="password" placeholder="••••••••"
+                        class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                </div>
+                <div>
+                    <label class="block text-xs text-stardust mb-1 ml-1">Confirmar Contraseña</label>
+                    <input id="confirm-password" type="password" placeholder="••••••••"
+                        class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                </div>
+            </div>
+            <div id="error-msg" class="text-danger text-sm text-center mb-4 hidden"></div>
+            <button type="submit" class="w-full bg-neonCyan text-deepVoid font-bold py-3.5 rounded-xl neon-glow">
+                Registrarse
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p class="text-xs text-stardust">¿Ya tienes cuenta? <a href="login.html"
+                    class="text-neonCyan font-bold hover:text-white transition">Inicia Sesión</a></p>
+        </div>
+    </div>
+
+    <script type="module" src="frontend/register.js"></script>
+</body>
+
+</html>

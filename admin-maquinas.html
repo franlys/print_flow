@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Máquinas - PrintFlow Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A1A2F;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 230, 255, 0.45);
+            transform: translateY(-2px);
+        }
+    </style>
+    <script type="module" src="frontend/auth/admin-protect.js"></script>
+</head>
+
+<body class="font-sans min-h-screen text-white overflow-x-hidden flex">
+
+    <!-- Sidebar Admin -->
+    <aside class="w-64 glass-panel border-r border-white/5 flex flex-col p-6 hidden md:flex h-screen sticky top-0">
+        <div class="mb-10 flex items-center gap-3 cursor-pointer" onclick="window.location.href='admin-dashboard.html'">
+            <div class="w-8 h-8 bg-purple-500 rounded flex items-center justify-center text-white font-bold">A</div>
+            <h1 class="font-display font-bold text-xl tracking-wide">PrintFlow <span
+                    class="text-xs text-purple-400 block font-normal">Admin</span></h1>
+        </div>
+
+        <nav class="space-y-2 flex-1">
+            <a href="admin-dashboard.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-squares-four text-xl"></i> Dashboard
+            </a>
+            <a href="admin-pedidos.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-list-checks text-xl"></i> Pedidos
+            </a>
+            <a href="admin-usuarios.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-users text-xl"></i> Usuarios
+            </a>
+            <a href="admin-maquinas.html"
+                class="w-full flex items-center gap-3 px-4 py-3 bg-purple-500/10 text-purple-400 rounded-xl border border-purple-500/20 transition">
+                <i class="ph-printer text-xl"></i> Máquinas
+            </a>
+            <a href="admin-reportes.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-chart-line-up text-xl"></i> Reportes
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/5 space-y-2">
+            <a href="#" data-logout
+                class="flex items-center gap-2 text-stardust hover:text-danger transition text-sm px-4">
+                <i class="ph-sign-out text-lg"></i> Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-screen relative bg-deepVoid">
+        <header
+            class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-deepVoid/90 backdrop-blur sticky top-0 z-50">
+            <h1 class="font-display font-bold text-xl">PrintFlow <span class="text-neonCyan text-xs">ADMIN</span></h1>
+            <button class="text-neonCyan"><i class="ph-list text-2xl"></i></button>
+        </header>
+
+        <div class="p-6 md:p-10">
+            <h2 class="font-display text-2xl font-bold mb-8">Estado de Máquinas 🖨️</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Maquina 1 -->
+                <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                    <div
+                        class="absolute top-0 right-0 w-24 h-24 bg-neonCyan/10 rounded-full blur-2xl group-hover:bg-neonCyan/20 transition">
+                    </div>
+                    <div class="flex justify-between items-start mb-4 relative z-10">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-white/5 rounded-lg"><i class="ph-printer text-xl text-white"></i></div>
+                            <div>
+                                <h3 class="font-bold">HP Laserjet 1</h3>
+                                <p class="text-xs text-stardust">Sala A</p>
+                            </div>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                    </div>
+                    <div class="space-y-4 relative z-10">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-stardust">Nivel Toner Negro</span>
+                                <span class="text-white font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-neonCyan w-[85%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-stardust">Papel</span>
+                                <span class="text-white font-bold">Full</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-green-400 w-[100%]"></div>
+                            </div>
+                        </div>
+                        <div class="pt-4 flex gap-2">
+                            <button
+                                class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold transition">Mantenimiento</button>
+                            <button
+                                class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold transition">Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maquina 2 -->
+                <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-4 relative z-10">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-white/5 rounded-lg"><i class="ph-printer text-xl text-white"></i></div>
+                            <div>
+                                <h3 class="font-bold">Plotter Canon</h3>
+                                <p class="text-xs text-stardust">Sala B</p>
+                            </div>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    </div>
+                    <div class="space-y-4 relative z-10">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-stardust">Nivel Retinta (C,M,Y,K)</span>
+                                <span class="text-yellow-500 font-bold">15%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-500 w-[15%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-stardust">Rollo Papel</span>
+                                <span class="text-white font-bold">45%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-400 w-[45%]"></div>
+                            </div>
+                        </div>
+                        <div class="pt-4 flex gap-2">
+                            <button
+                                class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold transition">Mantenimiento</button>
+                            <button
+                                class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold transition">Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maquina 3 (Offline) -->
+                <div class="glass-panel p-6 rounded-2xl relative overflow-hidden opacity-75">
+                    <div class="flex justify-between items-start mb-4 relative z-10">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-white/5 rounded-lg"><i class="ph-printer text-xl text-stardust"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-stardust">Epson Color</h3>
+                                <p class="text-xs text-stardust">Sala A</p>
+                            </div>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    </div>
+                    <div class="h-24 flex items-center justify-center">
+                        <span
+                            class="text-red-400 font-bold text-sm bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">Fuera
+                            de Línea</span>
+                    </div>
+                    <div class="pt-4 flex gap-2">
+                        <button
+                            class="flex-1 py-2 rounded-lg bg-neonCyan text-deepVoid text-xs font-bold hover:bg-white transition">Conectar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <script type="module" src="frontend/auth/logout.js"></script>
+</body>
+
+</html>

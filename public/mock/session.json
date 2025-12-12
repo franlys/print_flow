@@ -1,0 +1,6 @@
+{
+  "isAuthenticated": true,
+  "token": "fake_jwt_123",
+  "role": "user",
+  "userId": "U001"
+}

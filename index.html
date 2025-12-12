@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintFlow Studio - Prototipo Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A1A2F; color: white; }
+        /* Efecto Vidrio */
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Sombras Neón */
+        .neon-glow { box-shadow: 0 0 20px rgba(0, 230, 255, 0.25); transition: all 0.3s ease; }
+        .neon-glow:hover { box-shadow: 0 0 30px rgba(0, 230, 255, 0.45); transform: translateY(-2px); }
+        
+        /* Ocultar pantallas por defecto */
+        .screen { display: none; animation: fadeIn 0.4s ease-out; }
+        .screen.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inputs estilo Neumorphism Hundido */
+        .input-box {
+            background: #081424;
+            border: 1px solid #1E3A5F;
+            transition: all 0.3s;
+        }
+        .input-box:focus { border-color: #00E6FF; outline: none; box-shadow: 0 0 10px rgba(0,230,255,0.1); }
+    </style>
+</head>
+<body class="font-sans min-h-screen text-white overflow-x-hidden">
+
+    <section id="screen-login" class="screen active min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-neonCyan/10 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="glass-panel p-8 md:p-12 rounded-3xl w-full max-w-md relative z-10 border border-white/10 mx-4">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-neonCyan rounded flex items-center justify-center text-deepVoid font-bold text-lg">P</div>
+                    <span class="font-display font-bold text-2xl tracking-wide">PrintFlow</span>
+                </div>
+                <h2 class="text-stardust text-sm">Ingresa a tu estudio de impresión</h2>
+            </div>
+
+            <form onsubmit="event.preventDefault(); navigateTo('dashboard');">
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-xs text-stardust mb-1 ml-1">Correo Electrónico</label>
+                        <input type="email" placeholder="estudiante@universidad.edu" class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-stardust mb-1 ml-1">Contraseña</label>
+                        <input type="password" placeholder="••••••••" class="w-full input-box rounded-xl px-4 py-3 text-white placeholder-gray-600">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-neonCyan text-deepVoid font-bold py-3.5 rounded-xl neon-glow">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="mt-6 flex flex-col gap-3">
+                <button class="w-full bg-white/5 hover:bg-white/10 text-white py-3 rounded-xl flex items-center justify-center gap-2 transition border border-white/5">
+                    <i class="ph-google-logo text-lg"></i> Continuar con Google
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <div id="main-layout" class="screen hidden min-h-screen md:flex">
+        
+        <aside class="w-full md:w-64 glass-panel border-r border-white/5 flex flex-col p-6 hidden md:flex h-screen sticky top-0">
+            <div class="mb-10 flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+                <div class="w-8 h-8 bg-neonCyan rounded flex items-center justify-center text-deepVoid font-bold">P</div>
+                <h1 class="font-display font-bold text-xl tracking-wide">PrintFlow</h1>
+            </div>
+            
+            <nav class="space-y-2 flex-1">
+                <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 bg-neonCyan/10 text-neonCyan rounded-xl border border-neonCyan/20 transition">
+                    <i class="ph-squares-four text-xl"></i> Dashboard
+                </button>
+                <button onclick="navigateTo('upload')" id="nav-upload" class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                    <i class="ph-upload-simple text-xl"></i> Subir Archivo
+                </button>
+                <button onclick="navigateTo('queue')" id="nav-queue" class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                    <i class="ph-list-dashes text-xl"></i> Mi Cola
+                </button>
+            </nav>
+
+            <div class="mt-auto pt-6 border-t border-white/5">
+                <button onclick="navigateTo('login')" class="flex items-center gap-2 text-stardust hover:text-danger transition text-sm">
+                    <i class="ph-sign-out text-lg"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto h-screen relative bg-deepVoid">
+            
+            <header class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-deepVoid/90 backdrop-blur sticky top-0 z-50">
+                <h1 class="font-display font-bold text-xl">PrintFlow</h1>
+                <div class="flex gap-4">
+                    <button class="text-neonCyan"><i class="ph-list text-2xl"></i></button>
+                </div>
+            </header>
+
+            <div id="view-dashboard" class="content-view p-6 md:p-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                    <div>
+                        <h2 class="font-display text-3xl font-bold mb-1">Hola, Alex 👋</h2>
+                        <p class="text-stardust">Resumen de tu actividad reciente.</p>
+                    </div>
+                    <button onclick="navigateTo('upload')" class="bg-neonCyan text-deepVoid px-6 py-3 rounded-xl font-bold hover:bg-white transition neon-glow flex items-center gap-2">
+                        <i class="ph-plus text-lg font-bold"></i> Nuevo Pedido
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-blue-500/20 rounded-lg text-blue-400"><i class="ph-clock text-xl"></i></div>
+                        </div>
+                        <h3 class="text-stardust text-sm">Tiempo espera estimado</h3>
+                        <p class="text-2xl font-bold mt-1">12 <span class="text-sm font-normal text-stardust">min</span></p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-neonCyan/30 relative overflow-hidden cursor-pointer" onclick="navigateTo('queue')">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-neonCyan/10 blur-2xl rounded-full"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-neonCyan/20 rounded-lg text-neonCyan"><i class="ph-printer text-xl"></i></div>
+                            <span class="text-xs font-bold text-neonCyan bg-neonCyan/10 px-2 py-1 rounded animate-pulse">IMPRIMIENDO</span>
+                        </div>
+                        <h3 class="text-stardust text-sm">Pedido Activo</h3>
+                        <p class="text-2xl font-bold mt-1 text-white">Tesis_Final.pdf</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-green-500/20 rounded-lg text-green-400"><i class="ph-wallet text-xl"></i></div>
+                        </div>
+                        <h3 class="text-stardust text-sm">Crédito Disponible</h3>
+                        <p class="text-2xl font-bold mt-1">RD$ 450.00</p>
+                    </div>
+                </div>
+
+                <h3 class="font-display text-xl font-semibold mb-6">Historial Reciente</h3>
+                <div class="space-y-4">
+                    <div class="glass-panel p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center"><i class="ph-file-pdf text-xl"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm">Proyecto_Arquitectura.pdf</h4>
+                                <p class="text-xs text-stardust">Plano A1 • Hace 2 días</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full text-stardust">Entregado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-upload" class="content-view p-6 md:p-10 hidden">
+                <button onclick="navigateTo('dashboard')" class="text-stardust hover:text-white mb-6 flex items-center gap-2">
+                    <i class="ph-arrow-left"></i> Volver
+                </button>
+                
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-2xl font-bold mb-6">Configurar Impresión</h2>
+                    
+                    <div class="glass-panel p-8 rounded-3xl border border-white/10">
+                        <div class="border-2 border-dashed border-white/10 rounded-2xl p-10 text-center hover:border-neonCyan/50 transition cursor-pointer mb-8 bg-white/5">
+                            <i class="ph-cloud-arrow-up text-4xl text-neonCyan mb-4"></i>
+                            <h3 class="font-bold text-lg">Arrastra tu archivo aquí</h3>
+                            <p class="text-stardust text-sm mt-2">Soporta PDF, DOCX, STL, OBJ</p>
+                            <button class="mt-4 px-4 py-2 bg-white/10 rounded-lg text-sm hover:bg-white/20">Seleccionar Manualmente</button>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold mb-3">Tipo de Trabajo</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <button class="p-3 rounded-xl border border-neonCyan bg-neonCyan/20 text-white text-sm font-semibold">Documento</button>
+                                    <button class="p-3 rounded-xl border border-white/10 bg-white/5 text-stardust text-sm hover:bg-white/10">Plano</button>
+                                    <button class="p-3 rounded-xl border border-white/10 bg-white/5 text-stardust text-sm hover:bg-white/10">Foto</button>
+                                    <button class="p-3 rounded-xl border border-white/10 bg-white/5 text-stardust text-sm hover:bg-white/10">3D</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm text-stardust mb-2">Color</label>
+                                    <select class="w-full input-box rounded-xl px-4 py-3 text-white">
+                                        <option>Full Color</option>
+                                        <option>Blanco y Negro</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-stardust mb-2">Papel / Material</label>
+                                    <select class="w-full input-box rounded-xl px-4 py-3 text-white">
+                                        <option>Bond 80g (Estándar)</option>
+                                        <option>Satinado 150g</option>
+                                        <option>Fotográfico Brillante</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-6 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-stardust">Precio Estimado</p>
+                                <p class="text-2xl font-bold text-neonCyan">RD$ 150.00</p>
+                            </div>
+                            <button onclick="navigateTo('queue')" class="bg-neonCyan text-deepVoid px-8 py-3 rounded-xl font-bold neon-glow">
+                                Confirmar y Pagar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-queue" class="content-view p-6 md:p-10 hidden">
+                <h2 class="font-display text-2xl font-bold mb-6">Estado en Tiempo Real</h2>
+
+                <div class="glass-panel rounded-2xl p-6 md:p-10 border border-neonCyan/20 relative overflow-hidden">
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-neonCyan/5 rounded-full blur-3xl"></div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-10 relative z-10">
+                        <div class="relative w-40 h-40 flex items-center justify-center">
+                            <svg class="transform -rotate-90 w-40 h-40">
+                                <circle cx="80" cy="80" r="70" stroke="#1E3A5F" stroke-width="12" fill="transparent" />
+                                <circle cx="80" cy="80" r="70" stroke="#00E6FF" stroke-width="12" fill="transparent" stroke-dasharray="440" stroke-dashoffset="110" stroke-linecap="round" />
+                            </svg>
+                            <div class="absolute text-center">
+                                <span class="text-4xl font-bold block text-white">75%</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 w-full space-y-4">
+                            <div class="flex justify-between items-end border-b border-white/10 pb-4">
+                                <div>
+                                    <h4 class="text-xl font-bold">Tesis_Final_v2.pdf</h4>
+                                    <p class="text-stardust text-sm">ID: #99283-A</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block text-xs text-stardust">Tiempo restante</span>
+                                    <span class="text-neonCyan text-lg font-bold animate-pulse">~ 4 min</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center pt-2 text-xs md:text-sm">
+                                <div class="text-center opacity-50">
+                                    <div class="w-8 h-8 rounded-full bg-white/10 mx-auto mb-2 flex items-center justify-center">1</div>
+                                    Cola
+                                </div>
+                                <div class="h-1 bg-white/10 flex-1 mx-2"></div>
+                                <div class="text-center opacity-50">
+                                    <div class="w-8 h-8 rounded-full bg-white/10 mx-auto mb-2 flex items-center justify-center">2</div>
+                                    Pre-imp
+                                </div>
+                                <div class="h-1 bg-neonCyan flex-1 mx-2"></div>
+                                <div class="text-center text-neonCyan font-bold">
+                                    <div class="w-8 h-8 rounded-full bg-neonCyan text-deepVoid mx-auto mb-2 flex items-center justify-center shadow-[0_0_15px_#00E6FF]">3</div>
+                                    Imprimiendo
+                                </div>
+                                <div class="h-1 bg-white/10 flex-1 mx-2"></div>
+                                <div class="text-center opacity-50">
+                                    <div class="w-8 h-8 rounded-full bg-white/10 mx-auto mb-2 flex items-center justify-center">4</div>
+                                    Listo
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button class="flex items-center gap-2 px-5 py-3 bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition">
+                        <i class="ph-chat-circle-text text-xl text-neonCyan"></i>
+                        <span class="text-sm font-semibold">Hablar con Soporte</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function navigateTo(screenId) {
+            // 1. Manejo del Layout Principal
+            const loginScreen = document.getElementById('screen-login');
+            const mainLayout = document.getElementById('main-layout');
+
+            if (screenId === 'login') {
+                loginScreen.classList.add('active');
+                loginScreen.classList.remove('hidden');
+                mainLayout.classList.remove('flex');
+                mainLayout.classList.add('hidden');
+                return; // Detenemos aquí
+            } else {
+                loginScreen.classList.remove('active');
+                loginScreen.classList.add('hidden');
+                mainLayout.classList.remove('hidden');
+                mainLayout.classList.add('flex');
+            }
+
+            // 2. Manejo de las Vistas Internas (Dashboard, Upload, Queue)
+            // Ocultar todas las vistas
+            document.querySelectorAll('.content-view').forEach(el => el.classList.add('hidden'));
+            
+            // Mostrar la vista deseada
+            const targetView = document.getElementById(`view-${screenId}`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                // Pequeña animación de entrada
+                targetView.animate([
+                    { opacity: 0, transform: 'translateY(10px)' },
+                    { opacity: 1, transform: 'translateY(0)' }
+                ], { duration: 300, easing: 'ease-out' });
+            }
+
+            // 3. Actualizar Sidebar Activo
+            document.querySelectorAll('aside nav button').forEach(btn => {
+                // Reset styles
+                btn.className = "w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition";
+            });
+            
+            const activeBtn = document.getElementById(`nav-${screenId}`);
+            if (activeBtn) {
+                activeBtn.className = "w-full flex items-center gap-3 px-4 py-3 bg-neonCyan/10 text-neonCyan rounded-xl border border-neonCyan/20 transition";
+            }
+        }
+    </script>
+</body>
+</html>

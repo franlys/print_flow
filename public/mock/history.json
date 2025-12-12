@@ -1,0 +1,17 @@
+{
+    "orderId": "ORD-001",
+    "events": [
+        {
+            "event": "Orden creada",
+            "timestamp": "2025-01-05 08:00"
+        },
+        {
+            "event": "Diseño aprobado",
+            "timestamp": "2025-01-05 09:12"
+        },
+        {
+            "event": "Impresión finalizada",
+            "timestamp": "2025-01-05 11:50"
+        }
+    ]
+}

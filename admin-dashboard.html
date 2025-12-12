@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PrintFlow Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepVoid: '#0A1A2F',
+                        glass: '#112240',
+                        neonCyan: '#00E6FF',
+                        stardust: '#94A3B8',
+                        danger: '#FF4C4C',
+                        success: '#00FF94'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A1A2F;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 230, 255, 0.45);
+            transform: translateY(-2px);
+        }
+    </style>
+    <script type="module" src="frontend/auth/admin-protect.js"></script>
+</head>
+
+<body class="font-sans min-h-screen text-white overflow-x-hidden flex">
+
+    <!-- Sidebar Admin -->
+    <aside class="w-64 glass-panel border-r border-white/5 flex flex-col p-6 hidden md:flex h-screen sticky top-0">
+        <div class="mb-10 flex items-center gap-3 cursor-pointer" onclick="window.location.href='admin-dashboard.html'">
+            <div class="w-8 h-8 bg-purple-500 rounded flex items-center justify-center text-white font-bold">A</div>
+            <h1 class="font-display font-bold text-xl tracking-wide">PrintFlow <span
+                    class="text-xs text-purple-400 block font-normal">Admin</span></h1>
+        </div>
+
+        <nav class="space-y-2 flex-1">
+            <a href="admin-dashboard.html"
+                class="w-full flex items-center gap-3 px-4 py-3 bg-purple-500/10 text-purple-400 rounded-xl border border-purple-500/20 transition">
+                <i class="ph-squares-four text-xl"></i> Dashboard
+            </a>
+            <a href="admin-pedidos.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-list-checks text-xl"></i> Pedidos
+            </a>
+            <a href="admin-usuarios.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-users text-xl"></i> Usuarios
+            </a>
+            <a href="admin-maquinas.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-printer text-xl"></i> Máquinas
+            </a>
+            <a href="admin-reportes.html"
+                class="w-full flex items-center gap-3 px-4 py-3 text-stardust hover:text-white hover:bg-white/5 rounded-xl transition">
+                <i class="ph-chart-line-up text-xl"></i> Reportes
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/5 space-y-2">
+            <a href="#" data-logout
+                class="flex items-center gap-2 text-stardust hover:text-danger transition text-sm px-4">
+                <i class="ph-sign-out text-lg"></i> Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-screen relative bg-deepVoid">
+        <header
+            class="md:hidden flex justify-between items-center p-6 border-b border-white/5 bg-deepVoid/90 backdrop-blur sticky top-0 z-50">
+            <h1 class="font-display font-bold text-xl">PrintFlow <span class="text-neonCyan text-xs">ADMIN</span></h1>
+            <button class="text-neonCyan"><i class="ph-list text-2xl"></i></button>
+        </header>
+
+        <div class="p-6 md:p-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <div>
+                    <h2 class="font-display text-3xl font-bold mb-1">Panel de Control 🛠️</h2>
+                    <p class="text-stardust">Resumen de operaciones y estado del sistema.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span
+                        class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-bold border border-green-500/20 flex items-center gap-1">
+                        <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div> Sistema Operativo
+                    </span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-500/20 rounded-lg text-blue-400"><i class="ph-files text-xl"></i></div>
+                    </div>
+                    <h3 class="text-stardust text-sm">Pedidos Hoy</h3>
+                    <p class="text-3xl font-bold mt-1">24</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-neonCyan/20 rounded-lg text-neonCyan"><i class="ph-printer text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-stardust text-sm">Imprimiendo</h3>
+                    <p class="text-3xl font-bold mt-1 text-white">3</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-orange-500/20 rounded-lg text-orange-400"><i class="ph-users text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-stardust text-sm">Usuarios Activos</h3>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-success shadow-[0_0_10px_#00FF94]"></div>
+                            <span class="font-bold text-sm">Impresora Láser 02</span>
+                        </div>
+                        <span class="text-xs text-stardust">Disponible</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-danger shadow-[0_0_10px_#FF4C4C]"></div>
+                            <span class="font-bold text-sm">Plotter A1</span>
+                        </div>
+                        <span class="text-xs text-danger font-bold">Error: Papel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
